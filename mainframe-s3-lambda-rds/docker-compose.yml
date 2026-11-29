@@ -1,0 +1,24 @@
+name: mainframe-demo   # a rede criada se chamará "mainframe-demo_default"
+
+services:
+  ministack:
+    image: ministackorg/ministack:latest
+    container_name: ministack
+    ports:
+      - "4566:4566"
+    environment:
+      - LOG_LEVEL=INFO
+      - LAMBDA_EXECUTOR=docker               # roda a Lambda em container (imagem de runtime da AWS)
+      - DOCKER_NETWORK=mainframe-demo_default # RDS e Lambda entram na mesma rede
+      - PERSIST_STATE=1
+      - S3_PERSIST=1
+      - RDS_PERSIST=1
+    volumes:
+      - ./data/state:/tmp/ministack-state
+      - ./data/s3:/tmp/ministack-data/s3
+      - /var/run/docker.sock:/var/run/docker.sock   # permite ao MiniStack criar o Postgres e a Lambda
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:4566/_ministack/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
