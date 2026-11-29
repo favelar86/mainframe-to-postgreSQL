@@ -1,0 +1,8 @@
+.venv/
+data/
+lambda/build/
+terraform/.terraform/
+terraform/*.tfstate*
+__pycache__/
+.pytest_cache/
+.coverage
