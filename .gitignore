@@ -1,8 +1,16 @@
+# Python
 .venv/
-data/
-lambda/build/
-terraform/.terraform/
-terraform/*.tfstate*
 __pycache__/
 .pytest_cache/
 .coverage
+
+# Dados e artefatos
+data/
+lambda/build/
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate*
+terraform/*.tfplan
+terraform/terraform.tfplan
+terraform/crash.log
