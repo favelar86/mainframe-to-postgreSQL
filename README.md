@@ -93,16 +93,13 @@ boto3>=1.34
 pytest>=8.0
 pytest-cov>=5.0
 ```
-
-> **Por que `pg8000` e não `psycopg2`?** O `pg8000` é **Python puro**. O pacote que você monta no Windows, macOS ou Linux funciona igual dentro da Lambda (Linux). Com `psycopg2` seria preciso compilar ou baixar binários específicos da plataforma.
-
 ### 1.3 Ambiente virtual e `.gitignore`
 
 Na raiz do projeto:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+python -m venv .venv
+source source .venv/Scripts/activate
 pip install -r lambda/requirements-dev.txt
 ```
 
