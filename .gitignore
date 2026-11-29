@@ -9,8 +9,7 @@ data/
 lambda/build/
 
 # Terraform
-terraform/.terraform/
-terraform/*.tfstate*
-terraform/*.tfplan
-terraform/terraform.tfplan
-terraform/crash.log
+**/.terraform/
+**/*.tfstate*
+**/*.tfplan
+**/crash.log
