@@ -117,11 +117,10 @@ data/
 lambda/build/
 
 # Terraform
-terraform/.terraform/
-terraform/*.tfstate*
-terraform/*.tfplan
-terraform/terraform.tfplan
-terraform/crash.log
+**/.terraform/
+**/*.tfstate*
+**/*.tfplan
+**/crash.log
 ```
 
 ✅ **Pronto quando:** `python -c "import pg8000, boto3, pytest"` não dá erro.
