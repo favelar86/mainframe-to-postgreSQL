@@ -106,14 +106,22 @@ pip install -r lambda/requirements-dev.txt
 `.gitignore`:
 
 ```gitignore
+# Python
 .venv/
-data/
-lambda/build/
-terraform/.terraform/
-terraform/*.tfstate*
 __pycache__/
 .pytest_cache/
 .coverage
+
+# Dados e artefatos
+data/
+lambda/build/
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate*
+terraform/*.tfplan
+terraform/terraform.tfplan
+terraform/crash.log
 ```
 
 ✅ **Pronto quando:** `python -c "import pg8000, boto3, pytest"` não dá erro.
@@ -278,7 +286,9 @@ Aplique:
 
 ```bash
 terraform -chdir=terraform init
-terraform -chdir=terraform apply -auto-approve
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan -out=tfplan
+terraform -chdir=terraform apply -auto-approve tfplan
 ```
 
 Na primeira vez o MiniStack baixa a imagem do Postgres, então o RDS pode levar alguns minutos para ficar disponível.
